@@ -1,0 +1,44 @@
+:root {
+  --ink: #2b2a27;
+  --muted: #6b675f;
+  --paper: #fbf7ef;
+  --card: #ffffff;
+  --red: #a8322d;
+  --green: #2f5d47;
+  --line: #e6dfd1;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 22px; }
+header.site { border-bottom: 1px solid var(--line); background: var(--card); }
+header.site .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+.brand { font-size: 1.25rem; font-weight: bold; color: var(--red); text-decoration: none; letter-spacing: 0.01em; }
+nav a { color: var(--green); margin-left: 18px; text-decoration: none; font-family: system-ui, sans-serif; font-size: 0.92rem; }
+nav a:first-child { margin-left: 0; }
+nav a:hover, .brand:hover { text-decoration: underline; }
+main { padding: 44px 0 56px; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 14px; }
+h2 { font-size: 1.25rem; margin: 36px 0 8px; color: var(--green); }
+p, ul { margin: 0 0 16px; }
+ul { padding-left: 22px; }
+.lead { font-size: 1.15rem; color: var(--muted); }
+.button {
+  display: inline-block; margin: 10px 0 6px; padding: 12px 22px; border-radius: 6px;
+  background: var(--red); color: #fff; text-decoration: none;
+  font-family: system-ui, sans-serif; font-weight: 600;
+}
+.button:hover { background: #8c2824; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 18px 0 8px; padding: 0; list-style: none; }
+.cards li { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+.cards strong { display: block; color: var(--red); }
+.cards span { color: var(--muted); font-size: 0.95rem; }
+.small { color: var(--muted); font-size: 0.92rem; }
+a { color: var(--green); }
+footer.site { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.88rem; }
+footer.site a { color: var(--muted); }
