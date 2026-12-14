@@ -33,7 +33,15 @@ header.site nav a:hover, .brand:hover { text-decoration: underline; text-underli
 .hero .string { position: relative; background: #fff; border-top: 3px solid var(--spruce); border-bottom: 1px solid #e4dccb; }
 .hero .string img { margin: 0 auto; width: auto; height: clamp(170px, 27vw, 300px); transform-origin: 50% 0; animation: sway 5s ease-in-out 0.4s 2 both; }
 @keyframes sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(1.1deg); } 70% { transform: rotate(-0.9deg); } }
-.hero h1 { font: 700 clamp(2.3rem, 6.2vw, 4.2rem)/1.04 var(--display); letter-spacing: -0.025em; color: var(--spruce); margin: 44px auto 16px; max-width: 14ch; }
+/* no banner picture: three of the season's products hang on the string, each a way in to its own page */
+.hero .string.trio { display: flex; justify-content: center; align-items: flex-start; gap: clamp(10px, 3vw, 36px); padding: 0 16px 22px; }
+.hero .string.trio a { display: block; background: #fff; padding: 6px; margin-top: 14px; box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.45); border: 1px solid #e4dccb; transform-origin: 50% 0; transition: transform 0.25s ease; }
+.hero .string.trio a:nth-child(1) { transform: rotate(-2deg); }
+.hero .string.trio a:nth-child(2) { transform: rotate(1deg); margin-top: 22px; }
+.hero .string.trio a:nth-child(3) { transform: rotate(-1deg); }
+.hero .string.trio a:hover, .hero .string.trio a:focus-visible { transform: rotate(0) translateY(3px); }
+.hero .string.trio img { height: clamp(84px, 19vw, 210px); width: auto; animation: none; }
+.hero h1 { font: 700 clamp(2.2rem, 5.6vw, 3.9rem)/1.05 var(--display); letter-spacing: -0.025em; color: var(--spruce); margin: 44px auto 16px; max-width: 18ch; text-wrap: balance; }
 .hero p { max-width: 46ch; margin: 0 auto 26px; font-size: 1.15rem; color: var(--muted); }
 
 .button { display: inline-block; padding: 13px 24px; border-radius: 999px; background: var(--hat); color: #fff; text-decoration: none; font-weight: 600; }
@@ -44,7 +52,13 @@ header.site nav a:hover, .brand:hover { text-decoration: underline; text-underli
 /* the print table: every product is a printed sheet lying on green felt */
 .table { background: var(--spruce); color: var(--paper); padding: 72px 0 88px; }
 .table h2 { font: 700 clamp(1.7rem, 3.6vw, 2.4rem)/1.1 var(--display); margin: 0 0 8px; letter-spacing: -0.015em; }
-.table .intro { color: var(--sage); max-width: 56ch; margin: 0 0 48px; }
+.table .intro { color: var(--sage); max-width: 56ch; margin: 0 0 20px; }
+.jumps { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.jumps a { color: var(--paper); text-decoration: none; font-size: 0.93rem; padding: 7px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--sage); }
+.jumps a:hover { background: var(--paper); color: var(--spruce); box-shadow: none; }
+.group { margin-top: 68px; scroll-margin-top: 16px; }
+.group h3 { font: 700 clamp(1.35rem, 2.6vw, 1.75rem)/1.15 var(--display); margin: 0 0 6px; letter-spacing: -0.01em; }
+.group .intro { margin-bottom: 40px; }
 .sheets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; align-items: start; }
 .sheet figure { margin: 0 0 20px; background: #fff; padding: 12px; border-radius: 2px; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 14px 22px -10px rgba(0, 0, 0, 0.55); transition: transform 0.25s ease; }
 .sheet figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; }
@@ -52,7 +66,11 @@ header.site nav a:hover, .brand:hover { text-decoration: underline; text-underli
 .sheet:nth-child(3n + 2) figure { transform: rotate(1.1deg); }
 .sheet:nth-child(3n) figure { transform: rotate(-0.6deg); }
 .sheet:hover figure, .sheet:focus-within figure { transform: rotate(0) translateY(-4px); }
-.sheet h3 { font: 700 1.2rem/1.25 var(--display); margin: 0 0 6px; }
+.sheet h3, .sheet h4 { font: 700 1.2rem/1.25 var(--display); margin: 0 0 6px; }
+.sheet h3 a, .sheet h4 a { color: inherit; text-decoration: none; }
+.sheet h3 a:hover, .sheet h4 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sheet .kind, .buybox .kind { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin: 0 0 6px; }
+.sheet .kind { color: #e9c9a0; }
 .sheet p { margin: 0 0 14px; color: var(--sage); font-size: 0.97rem; }
 .sheet .buy { display: inline-block; color: var(--paper); font-weight: 600; text-decoration: underline; text-decoration-color: var(--hat); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .sheet .buy:hover { text-decoration-color: var(--paper); }
@@ -67,10 +85,29 @@ header.site nav a:hover, .brand:hover { text-decoration: underline; text-underli
 .steps li::before { content: counter(step); font: 700 2.4rem/1 var(--display); color: var(--hat); display: block; margin-bottom: 8px; }
 .steps strong { display: block; font-size: 1.08rem; margin-bottom: 4px; }
 .steps span { color: var(--muted); }
+.steps .note { margin: 32px 0 0; max-width: 68ch; color: var(--muted); border-left: 3px solid var(--hat); padding-left: 16px; }
 
 .about { background: var(--paper); padding: 64px 0; border-top: 1px solid #e4dccb; }
 .about p { max-width: 62ch; margin: 0 0 14px; }
 .about .button { margin-top: 10px; }
+
+/* a product's own page: the sheet on the left, what it is and the way to buy on the right, then the listing's words */
+.product { padding: 20px 0 64px; }
+.crumbs { font-size: 0.9rem; color: var(--muted); margin: 0 0 28px; }
+.product .cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.product figure { margin: 0; background: #fff; padding: 14px; border-radius: 2px; box-shadow: 0 18px 30px -16px rgba(30, 59, 48, 0.5); border: 1px solid #e4dccb; transform: rotate(-0.8deg); }
+.product figure img { width: 100%; height: auto; }
+.buybox h1 { font: 700 clamp(1.9rem, 4.2vw, 2.9rem)/1.08 var(--display); letter-spacing: -0.02em; color: var(--spruce); margin: 0 0 12px; text-wrap: balance; }
+.buybox .kind { color: var(--hat-deep); margin-bottom: 16px; }
+.buybox .lead { margin: 0 0 24px; }
+.buybox .small { margin: 14px 0 0; }
+.details { background: var(--paper); border-top: 1px solid #e4dccb; padding: 56px 0 48px; }
+.details h2 { font: 700 1.25rem/1.25 var(--display); color: var(--spruce); margin: 34px 0 8px; }
+.details h2:first-child { margin-top: 0; }
+.details p, .details ul { margin: 0 0 16px; }
+.details ul { padding-left: 22px; }
+.details li { margin-bottom: 6px; }
+.details + .steps { border-top: 1px solid #e4dccb; }
 
 /* plain text pages (privacy policy) */
 main.text { padding: 48px 0 64px; }
@@ -84,10 +121,12 @@ main.text ul { padding-left: 22px; }
 footer.site { background: var(--spruce-deep); color: var(--sage); padding: 28px 0 40px; font-size: 0.9rem; }
 footer.site a { color: var(--paper); }
 footer.site .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+footer.site .profiles { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
 @media (max-width: 860px) {
   .sheets { grid-template-columns: repeat(2, 1fr); gap: 44px 28px; }
   .steps ol { grid-template-columns: 1fr; gap: 24px; }
+  .product .cols { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
   .sheets { grid-template-columns: 1fr; }
@@ -96,6 +135,6 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 12px 24p
 }
 @media (prefers-reduced-motion: reduce) {
   .hero .string img { animation: none; }
-  .sheet figure { transition: none; }
+  .sheet figure, .hero .string.trio a { transition: none; }
   html { scroll-behavior: auto; }
 }
