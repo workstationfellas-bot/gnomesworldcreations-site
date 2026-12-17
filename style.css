@@ -1,5 +1,7 @@
-/* GnomesWorldCreations — a gnome village in green hills (2026-12-17).
-   Fonts: IM Fell English and Alegreya, SIL Open Font License (fonts/OFL-*.txt), served from this site. */
+/* GnomesWorldCreations — a gnome home in a green hill, and the workshop inside it (2026-12-17).
+   Fonts: IM Fell English and Alegreya, SIL Open Font License (fonts/OFL-*.txt), served from this site.
+   The page is whole without the script: `html.journey` (set by workshop.js on wide screens) only turns the hill and
+   the workshop's first screen into one stage that the script moves through. */
 @font-face { font-family: "IM Fell English"; src: url("fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "IM Fell English"; src: url("fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "Alegreya"; src: url("fonts/alegreya-latin-wght-normal.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
@@ -14,23 +16,30 @@
   --shire: #2c4a2a;
   --shire-deep: #1f3520;
   --moss: #5f7f37;
-  --meadow: #93ad5f;
-  --sun: #f6dfa4;
   --gold: #c8963e;
   --gold-soft: #e3c27d;
   --hat: #b5402f;
   --hat-deep: #8e2e1f;
   --door: #35603a;
+  --storm: #2a333b;        /* the sky over the hill */
+  --timber: #3a2616;       /* the workshop's wall */
+  --timber-deep: #24160c;
+  --board: #a87a45;        /* shelves, signs, the bench */
+  --lamplight: #f0d79b;
+  --on-timber: #e8d8b6;
   --display: "IM Fell English", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --body: "Alegreya", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --planks: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.26) 0 2px, rgba(255, 226, 170, 0.035) 2px 5px, rgba(0, 0, 0, 0) 5px 164px);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0; color: var(--ink); font: 400 18px/1.6 var(--body);
   background: var(--grain), radial-gradient(ellipse at 20% 0%, #f8eed6 0%, transparent 60%), var(--parchment);
+  min-height: 100vh; display: flex; flex-direction: column;  /* a short page still ends with its footer at the bottom */
 }
+main { flex: 1 0 auto; }
 img { max-width: 100%; display: block; }
 a { color: var(--door); text-decoration-color: var(--gold); text-underline-offset: 4px; }
 a:hover { color: var(--hat-deep); }
@@ -43,48 +52,49 @@ h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; letter-spacing: 
 .ornament path { stroke: var(--gold); stroke-width: 1.5; fill: none; }
 .ornament .hat { fill: var(--hat); stroke: none; }
 .ornament circle { fill: var(--gold); }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 20; padding: 10px 16px; border-radius: 0 0 8px 8px; background: var(--vellum); color: var(--ink); }
+.skip:focus { top: 0; }
 
-/* header: a signboard over the lane */
-header.site { position: relative; z-index: 3; border-bottom: 1px solid var(--edge); background: rgba(251, 244, 226, 0.8); }
-header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font: 400 1.5rem/1 var(--display); color: var(--shire); text-decoration: none; }
-.brand svg { width: 18px; height: 22px; flex: none; }
-.brand svg path { fill: var(--hat); }
-.brand svg circle { fill: #e8d3b3; }
-header.site nav a { color: var(--ink); margin-left: 24px; text-decoration: none; font-size: 1.02rem; }
+/* header: the shop's name beside its gnome */
+header.site { position: relative; z-index: 6; border-bottom: 1px solid var(--edge); background: rgba(251, 244, 226, 0.9); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; padding-top: 8px; padding-bottom: 8px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font: 400 clamp(1.5rem, 2.6vw, 2rem)/1 var(--display); color: var(--shire); text-decoration: none; }
+.brand .mark { width: 60px; height: auto; flex: none; overflow: visible; }
+.mark .cap { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.brand:hover .cap, .brand:focus-visible .cap { transform: rotate(-7deg); }
+header.site nav a { color: var(--ink); margin-left: 24px; text-decoration: none; font-size: 1.02rem; padding: 6px 0; display: inline-block; }
 header.site nav a:first-child { margin-left: 0; }
 header.site nav a:hover, .brand:hover { color: var(--hat-deep); text-decoration: underline; text-decoration-color: var(--gold); }
+/* on the home page the header stands in the sky over the hill */
+.home header.site { position: absolute; left: 0; right: 0; top: 0; border: 0; background: linear-gradient(180deg, rgba(30, 38, 45, 0.85), rgba(30, 38, 45, 0)); }
+.home header.site .brand, .home header.site nav a { color: var(--vellum); }
+.home header.site .brand:hover, .home header.site nav a:hover { color: var(--lamplight); }
 
-/* hero: morning over the hills, the words on the left, the round door on the right */
-.hero { position: relative; overflow: hidden; padding: 56px 0 0; background: linear-gradient(180deg, #fbf1d4 0%, var(--sun) 55%, #f0d58f 100%); }
-.hero::before { content: ""; position: absolute; width: 520px; height: 520px; right: 8%; top: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 248, 220, 0.95) 0%, rgba(255, 240, 200, 0) 70%); pointer-events: none; }
-.hero .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; justify-items: center; text-align: center; padding-bottom: clamp(110px, 16vw, 200px); }
-.hero.with-door .wrap { grid-template-columns: 1.1fr 0.9fr; gap: clamp(24px, 5vw, 64px); align-items: center; justify-items: start; text-align: left; }
-.hero:not(.with-door) .ornament { margin-left: auto; margin-right: auto; }
-.hero h1 { font-size: clamp(2.6rem, 6.2vw, 4.6rem); line-height: 1.02; color: var(--shire); margin: 0; max-width: 15ch; text-wrap: balance; }
-.hero .lede { max-width: 44ch; margin: 0 0 28px; font-size: 1.22rem; color: var(--muted); }
-.hero .hills { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: clamp(120px, 17vw, 240px); z-index: 1; }
-.hills .far { fill: var(--meadow); }
-.hills .mid { fill: var(--moss); }
-.hills .near { fill: var(--shire); }
-.hills .burrow path { fill: var(--door); stroke: #6b4a2a; stroke-width: 2; }
-.hills .burrow .knob { fill: var(--gold); }
-.hills .burrow .pane { fill: var(--sun); stroke: #6b4a2a; stroke-width: 1.5; }
-
-/* the round door: a green door in a timber ring, two round windows beside it */
-.door { position: relative; justify-self: center; width: min(100%, 420px); aspect-ratio: 1; }
-.door > img, .door .pane { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--vellum);
-  border: 14px solid var(--door); box-shadow: 0 0 0 6px #7a5530, 0 0 0 9px var(--gold), 0 28px 50px -20px rgba(31, 53, 32, 0.7); }
-.door > img { width: 100%; height: 100%; object-fit: cover; }
-.door .pane img { width: 100%; height: 100%; object-fit: contain; padding: 10%; background: #fff; }
-.door .window { position: absolute; width: 34%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; z-index: 2;
-  border: 8px solid #7a5530; box-shadow: 0 0 0 3px var(--gold), 0 14px 24px -10px rgba(31, 53, 32, 0.7); transition: transform 0.3s ease; }
-.door .window img { width: 100%; height: 100%; object-fit: contain; padding: 8%; }
-.door .window:nth-of-type(2) { left: -12%; bottom: 2%; }
-.door .window:nth-of-type(3) { right: -10%; bottom: -4%; }
-.door .window:hover, .door .window:focus-visible { transform: translateY(-4px) rotate(-3deg); }
-.door .pane { transition: box-shadow 0.3s ease; }
-.door .pane:hover { box-shadow: 0 0 0 6px #7a5530, 0 0 0 9px var(--hat), 0 28px 50px -20px rgba(31, 53, 32, 0.7); }
+/* the hill: a storm sky, the gnome home on the right, the words in the sky on the left */
+.threshold { position: relative; }
+.hero { position: relative; isolation: isolate; overflow: hidden; height: 100vh; min-height: 620px; color: var(--vellum);
+  background: var(--storm); }
+/* the dark of the doorway as the view goes through it (workshop.js sets --dusk) */
+.hero::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #140c06; opacity: var(--dusk, 0); }
+.scene { position: absolute; z-index: 0; left: 0; bottom: 0; width: 100%; aspect-ratio: 2 / 1; }
+.hill { display: block; width: 100%; height: 100%; }
+.hero > .wrap { position: relative; z-index: 2; padding-top: clamp(96px, 15vh, 168px); pointer-events: none; }
+.hero .words { max-width: min(41vw, 540px); pointer-events: auto; }
+.hero .eyebrow { color: var(--lamplight); }
+.hero h1 { font-size: clamp(2.5rem, min(5vw, 9.5vh), 4.3rem); line-height: 1.03; color: var(--vellum); margin: 0; max-width: 13ch; text-wrap: balance; text-shadow: 0 2px 24px rgba(22, 30, 36, 0.6); }
+.hero .ornament path { stroke: var(--gold-soft); }
+.hero .ornament circle { fill: var(--gold-soft); }
+.hero .lede { max-width: 38ch; margin: 0 0 28px; font-size: 1.2rem; color: #efe9d6; text-shadow: 0 1px 12px rgba(22, 30, 36, 0.75); }
+/* the pictures in the round windows (art.py draws the windows; these numbers are its window centres) */
+.scene .window { position: absolute; z-index: 1; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff;
+  transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.3s ease; }
+.scene .w1 { left: 54.75%; top: 69%; width: 6.5%; }
+.scene .w2 { left: 80%; top: 69%; width: 6.5%; }
+.scene .w3 { left: 68.375%; top: 43.75%; width: 4.5%; }
+.scene .window img { width: 100%; height: 100%; object-fit: cover; }
+.scene .window::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  box-shadow: inset 0 0 0 2px rgba(75, 51, 32, 0.9), inset 0 0 14px rgba(74, 42, 20, 0.5); }
+.scene a.window:hover, .scene a.window:focus-visible { transform: scale(1.7); z-index: 4; border-radius: 50%; box-shadow: 0 0 0 3px var(--gold), 0 18px 30px -10px rgba(0, 0, 0, 0.7); }
 
 .button { display: inline-block; padding: 13px 26px; border-radius: 999px; background: var(--hat); color: #fff8ea; text-decoration: none;
   font: 600 1.05rem/1.2 var(--body); letter-spacing: 0.01em; box-shadow: inset 0 -3px 0 var(--hat-deep), 0 8px 18px -10px rgba(142, 46, 31, 0.8); }
@@ -92,43 +102,62 @@ header.site nav a:hover, .brand:hover { color: var(--hat-deep); text-decoration:
 .button.quiet { background: transparent; color: var(--shire); box-shadow: inset 0 0 0 2px var(--shire); }
 .button.quiet:hover { background: var(--shire); color: var(--vellum); }
 
-/* the shop: evening green below the hills, the realm map, the designs pinned up as parchment notes */
-.shop { background: var(--shire); color: var(--vellum); padding: 40px 0 96px; position: relative; margin-top: -1px; }
-.shop h2 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.08; margin: 0 0 10px; color: var(--vellum); }
-.shop .eyebrow { color: var(--gold-soft); }
-.shop .intro { color: #cfdcb5; max-width: 58ch; margin: 0 0 24px; }
+/* the workshop: timber walls inside the hill. First what you see as you step in (the beam, the signboard), then the shelves */
+.shop { position: relative; color: var(--vellum); background-color: var(--timber); background-image: var(--grain), var(--planks); }
+.shop h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; margin: 0 0 10px; color: var(--vellum); }
+.shop .eyebrow { color: var(--lamplight); }
+.shop .intro { color: var(--on-timber); max-width: 58ch; margin: 0 0 24px; }
 .shop a { color: var(--vellum); }
+.entry { background: var(--timber-deep); border-top: 12px solid #1a1009; }
+.room { position: relative; padding-bottom: 56px; background-color: var(--timber);
+  background-image: radial-gradient(ellipse 46% 70% at 50% 0%, rgba(244, 184, 96, 0.2), rgba(244, 184, 96, 0) 70%), var(--grain), var(--planks); }
+.rafters { display: block; width: 100%; height: clamp(150px, 16.25vw, 260px); }
+.room > .wrap { position: relative; margin-top: clamp(-96px, -5vw, -44px); text-align: center; }
+.room .intro { margin-left: auto; margin-right: auto; }
+.room h2 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); }
 
-.realm { position: relative; margin: 34px 0 10px; padding: 26px 22px; border-radius: 6px; color: var(--ink);
-  background: var(--grain), radial-gradient(ellipse at center, #f7ecd2 40%, #e5d2a6 100%); box-shadow: 0 0 0 1px #b99a60, 0 0 0 7px #e9d9b2, 0 0 0 8px #b99a60, 0 24px 40px -22px #000; }
-.realm .road { position: absolute; left: 3%; right: 3%; top: 22px; width: 94%; height: 70px; }
-.realm .road path { fill: none; stroke: #9a7a48; stroke-width: 3; stroke-dasharray: 2 10; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.realm ol { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
-.realm li:nth-child(even) { transform: translateY(18px); }
-.realm a { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 6px 4px 8px; color: var(--ink); text-decoration: none; border-radius: 8px; }
-.realm .pin { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
-  background: var(--hat); color: #fff8ea; box-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.5); font: 400 0.95rem/1 var(--display); }
-.realm .pin b { transform: rotate(45deg); font-weight: 400; }
-.realm .place { font: 400 1.08rem/1.2 var(--display); max-width: 16ch; padding: 1px 8px; border-radius: 4px; background: rgba(246, 236, 210, 0.92); }
-.realm .count { font-size: 0.85rem; color: var(--muted); font-style: italic; }
-.realm a:hover .place, .realm a:focus-visible .place { color: var(--hat-deep); text-decoration: underline; text-decoration-color: var(--gold); }
-.realm a:hover .pin { background: var(--door); }
+/* the signboard: one wooden sign per shelf, hung from an iron rail */
+.signs { position: relative; margin-top: 34px; padding-top: 8px; }
+.signs::before { content: ""; position: absolute; left: -8px; right: -8px; top: 0; height: 8px; border-radius: 4px;
+  background: linear-gradient(180deg, #4a443c, #14110e); box-shadow: 0 6px 10px -4px #000; }
+.signs ol { list-style: none; counter-reset: sign; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 18px; align-items: start; }
+.signs li { counter-increment: sign; position: relative; padding-top: 22px; transform-origin: 50% 0; }
+.signs li:nth-child(even) { padding-top: 36px; }
+.signs li::before, .signs li::after { content: ""; position: absolute; top: 0; width: 2px; height: 26px; background: #b9a06c; }
+.signs li:nth-child(even)::before, .signs li:nth-child(even)::after { height: 40px; }
+.signs li::before { left: 24%; }
+.signs li::after { right: 24%; }
+.signs a { position: relative; z-index: 1; display: grid; justify-items: center; align-content: start; gap: 3px; min-height: 100%; padding: 10px 10px 13px; text-align: center; text-decoration: none; color: #2b1a0e;
+  border-radius: 7px; background: var(--grain), linear-gradient(180deg, #dcb37a, #bf8f4e);
+  box-shadow: inset 0 0 0 2px rgba(74, 42, 20, 0.35), inset 0 -5px 0 rgba(74, 42, 20, 0.22), 0 14px 18px -12px #000;
+  transform-origin: 50% -22px; transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.signs li:nth-child(odd) a { transform: rotate(-1.3deg); }
+.signs li:nth-child(even) a { transform: rotate(1.1deg); }
+.signs a:hover, .signs a:focus-visible { transform: rotate(0deg) translateY(3px); }
+.signs a:hover .place { text-decoration: underline; text-decoration-color: #6f1f13; text-underline-offset: 4px; }
+/* the sign's number is drawn here, not written in the page: it is decoration, the name is the link's text */
+.signs a::before { content: counter(sign, upper-roman); content: counter(sign, upper-roman) / ""; font: 400 0.95rem/1 var(--display); color: #6f1f13; }
+.signs .place { font: 400 1.1rem/1.2 var(--display); max-width: 15ch; }
+.signs .count { font-size: 0.9rem; font-style: italic; color: #33200f; }
 
-.group { margin-top: 76px; scroll-margin-top: 20px; }
+/* the shelves: each design stands on a board; a brass number marks the shelf */
+.shelves { padding-top: 4px; }
+.shelves { counter-reset: shelf; }
+.group { counter-increment: shelf; padding-top: 72px; scroll-margin-top: 8px; }
 .group > h3 { display: flex; align-items: center; gap: 14px; font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1.15; margin: 0 0 6px; color: var(--vellum); }
-.group > h3 .pin { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--gold-soft);
-  color: var(--gold-soft); font: 400 1rem/1 var(--display); }
-.group .intro { margin-bottom: 40px; }
-.sheets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; align-items: start; }
-.sheet { position: relative; padding: 16px 16px 20px; color: var(--ink); background: var(--grain), linear-gradient(180deg, var(--vellum), #efe2c2);
-  border-radius: 3px; box-shadow: 0 18px 28px -16px rgba(0, 0, 0, 0.75); transition: transform 0.3s ease; }
-.sheet::before { content: ""; position: absolute; top: -9px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #f3cf86, var(--gold) 60%, #6d4c18); box-shadow: 0 3px 4px rgba(0, 0, 0, 0.45); }
-.sheet:nth-child(3n + 1) { transform: rotate(-1.4deg); }
-.sheet:nth-child(3n + 2) { transform: rotate(1deg); }
-.sheet:nth-child(3n) { transform: rotate(-0.5deg); }
-.sheet:hover, .sheet:focus-within { transform: rotate(0) translateY(-5px); }
-.sheet figure { margin: 0 0 16px; background: #fff; padding: 8px; border: 1px solid var(--edge); }
+.group > h3::before { content: counter(shelf, upper-roman); content: counter(shelf, upper-roman) / ""; flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #33200f; font: 400 1rem/1 var(--display);
+  background: radial-gradient(circle at 34% 30%, #f6dc9a, var(--gold) 58%, #8a6220); box-shadow: 0 0 0 2px #5f4315, 0 8px 12px -6px #000; }
+.group .intro { margin-bottom: 36px; }
+.sheets { list-style: none; margin: 0; padding: 0 0 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 64px 36px; }
+.sheet { position: relative; display: flex; flex-direction: column; padding: 14px 14px 18px; color: var(--ink); background: var(--grain), linear-gradient(180deg, var(--vellum), #efe2c2);
+  border-radius: 3px 3px 0 0; box-shadow: 0 -18px 30px -24px rgba(255, 217, 138, 0.5), 0 10px 16px -10px rgba(0, 0, 0, 0.8); transition: transform 0.3s ease; }
+/* the board under the card: each piece reaches half-way to the next, so a row is one shelf */
+.sheet::after { content: ""; position: absolute; left: -18px; right: -18px; top: 100%; height: 18px; border-radius: 2px;
+  background: linear-gradient(180deg, #c39558 0 3px, var(--board) 3px 6px, #7d582f 6px 13px, #4f361b 13px); box-shadow: 0 16px 16px -8px rgba(0, 0, 0, 0.75); }
+.sheet:hover, .sheet:focus-within { transform: translateY(-6px); }
+.sheet:hover::after, .sheet:focus-within::after { transform: translateY(6px); }
+.sheet::after { transition: transform 0.3s ease; }
+.sheet figure { margin: 0 0 14px; background: #fff; padding: 8px; border: 1px solid var(--edge); }
 .sheet figure img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #fff; }
 .sheet h3, .sheet h4 { font-size: 1.35rem; line-height: 1.2; margin: 0 0 6px; }
 .sheet h3 a, .sheet h4 a { color: var(--shire); text-decoration: none; }
@@ -136,12 +165,13 @@ header.site nav a:hover, .brand:hover { color: var(--hat-deep); text-decoration:
 .sheet .kind, .buybox .kind { font: italic 400 0.98rem/1.3 var(--display); margin: 0 0 6px; }
 .sheet .kind { color: var(--hat-deep); }
 .sheet p { margin: 0 0 16px; color: var(--muted); font-size: 1rem; }
-/* the Buy link, sealed with red wax */
-.sheet .buy { display: inline-flex; align-items: center; gap: 10px; color: var(--hat-deep); font-weight: 700; text-decoration: none; }
+/* the Buy link, sealed with red wax, at the foot of the card */
+.sheet .buy { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; padding: 4px 0; color: var(--hat-deep); font-weight: 700; text-decoration: none; }
 .sheet .buy::before { content: ""; flex: none; width: 26px; height: 26px; border-radius: 47% 53% 50% 50%;
   background: radial-gradient(circle at 38% 34%, #d9624c, var(--hat) 45%, #7a2316); box-shadow: 0 0 0 3px rgba(181, 64, 47, 0.25), 0 3px 5px rgba(0, 0, 0, 0.35); }
 .sheet .buy:hover { color: var(--hat); text-decoration: underline; text-decoration-color: var(--gold); }
-.shop .more { margin: 64px 0 0; color: #cfdcb5; max-width: 60ch; }
+.shop .more { margin: 72px 0 0; color: var(--on-timber); max-width: 60ch; }
+.bench { display: block; width: 100%; height: clamp(140px, 13.125vw, 210px); margin-top: 24px; }
 
 /* how it works: the journey, three waystones along a road */
 .journey { padding: 88px 0 96px; position: relative; background: var(--grain), linear-gradient(180deg, #f6ecd3, var(--parchment)); }
@@ -149,8 +179,8 @@ header.site nav a:hover, .brand:hover { color: var(--hat-deep); text-decoration:
 .stones { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; position: relative; }
 .stones::before { content: ""; position: absolute; left: 5%; right: 5%; top: 38px; border-top: 3px dashed #b39668; z-index: 0; }
 .stones li { counter-increment: step; position: relative; z-index: 1; padding: 0 6px; }
-.stones li::before { content: counter(step, upper-roman); display: grid; place-items: center; width: 76px; height: 84px; margin-bottom: 18px;
-  border-radius: 38px 38px 10px 10px; background: var(--grain), linear-gradient(160deg, #b7b2a2, #85806f); color: var(--vellum);
+.stones li::before { content: counter(step, upper-roman); content: counter(step, upper-roman) / ""; display: grid; place-items: center; width: 76px; height: 84px; margin-bottom: 18px;
+  border-radius: 38px 38px 10px 10px; background: var(--grain), linear-gradient(160deg, #a39e8e, #726d5e); color: var(--vellum);
   font: 400 1.8rem/1 var(--display); box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.18), 0 10px 14px -8px rgba(0, 0, 0, 0.6); border-bottom: 5px solid var(--moss); }
 .stones strong { display: block; font: 400 1.45rem/1.2 var(--display); color: var(--shire); margin-bottom: 6px; }
 .stones span { color: var(--muted); }
@@ -165,7 +195,8 @@ header.site nav a:hover, .brand:hover { color: var(--hat-deep); text-decoration:
 
 /* a product's own page: the design in a gilt frame, the way to buy beside it, then the listing's words */
 .product { padding: 24px 0 72px; background: linear-gradient(180deg, #fbf1d4, var(--parchment)); }
-.crumbs { font-size: 0.98rem; color: var(--muted); margin: 0 0 28px; font-style: italic; }
+.crumbs { font-size: 0.98rem; color: var(--muted); margin: 0 0 24px; font-style: italic; }
+.crumbs a, footer.site a { display: inline-block; padding: 4px 0; }  /* a finger-sized link */
 .product .cols { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
 .product figure.framed { margin: 0; background: #fff; padding: 16px; border: 10px solid #7a5530;
   box-shadow: inset 0 0 0 2px var(--gold), 0 0 0 2px var(--gold), 0 26px 40px -22px rgba(31, 53, 32, 0.8); transform: rotate(-0.6deg); }
@@ -183,7 +214,8 @@ header.site nav a:hover, .brand:hover { color: var(--hat-deep); text-decoration:
 .details li { margin-bottom: 6px; }
 .details li::marker { color: var(--gold); }
 .details + .journey { border-top: 1px solid var(--edge); }
-.product ~ .shop { padding-top: 72px; }
+.product ~ .shop { padding: 72px 0 110px; }
+.product ~ .shop h2 { margin-bottom: 36px; }
 
 /* plain text pages (privacy policy, not found) */
 main.text { padding: 56px 24px 72px; }
@@ -199,32 +231,50 @@ footer.site a { color: var(--vellum); text-decoration-color: var(--gold); }
 footer.site .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
 footer.site .profiles { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 
+/* the walk in (workshop.js, wide screens): the hill and the workshop's first screen share one stage. The script
+   pushes in through the round door: the workshop shows through an opening that grows from the door. */
+.journey-on .threshold { height: 100vh; min-height: 620px; overflow: hidden; }
+.journey-on .hero { height: 100%; }
+.journey-on .entry { position: absolute; inset: 0; z-index: 5; border: 0; opacity: 0; pointer-events: none;
+  clip-path: circle(var(--r, 0px) at var(--x, 70%) var(--y, 72%)); }
+.journey-on .room { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 0; will-change: transform; }
+.journey-on .room > .wrap { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: center; padding-bottom: 9vh; }
+/* lamplight in the doorway while the room is still far, and the shadow of the door frame around it (--far: 1 → 0) */
+.journey-on .entry::before, .journey-on .entry::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: var(--far, 0); }
+.journey-on .entry::before { background: radial-gradient(circle at var(--x) var(--y), rgba(255, 208, 130, 0.5) 0, rgba(255, 190, 100, 0.16) calc(var(--r) * 0.8), rgba(255, 190, 100, 0) calc(var(--r) * 1.3)); }
+.journey-on .entry::after { background: radial-gradient(circle at var(--x) var(--y), rgba(18, 10, 4, 0) calc(var(--r) - 70px), rgba(18, 10, 4, 0.6) var(--r)); }
+
 @media (min-width: 901px) {
   .journey[data-pin] { min-height: 100vh; display: flex; align-items: center; }
   .journey[data-pin] > .wrap { width: 100%; }
 }
 @media (max-width: 900px) {
-  .hero.with-door .wrap { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .hero.with-door .ornament { margin-left: auto; margin-right: auto; }
-  .hero .lede { margin-left: auto; margin-right: auto; }
-  .door { width: min(78vw, 360px); margin: 8px 0 0; }
-  .sheets { grid-template-columns: repeat(2, 1fr); gap: 48px 28px; }
+  /* phones: the words, then the gnome home under them, the door in the middle of the screen */
+  .hero { height: auto; min-height: 0; }
+  .hero > .wrap { padding-top: 128px; text-align: center; }
+  .hero .words { max-width: none; }
+  .hero h1, .hero .lede, .hero .ornament { margin-left: auto; margin-right: auto; }
+  .scene { --w: clamp(900px, 270vw, 1600px); position: relative; width: var(--w); left: calc(50% - var(--w) * 0.70625); margin-top: -4%; }
+  .signs ol { grid-template-columns: repeat(3, 1fr); }
+  .sheets { grid-template-columns: repeat(2, 1fr); gap: 56px 28px; }
+  .sheet::after { left: -14px; right: -14px; }
   .stones { grid-template-columns: 1fr; gap: 28px; }
   .stones::before { left: 37px; right: auto; top: 20px; bottom: 20px; border-top: 0; border-left: 3px dashed #b39668; }
   .stones li { display: grid; grid-template-columns: 76px 1fr; column-gap: 20px; align-items: center; }
   .stones li::before { grid-row: span 2; margin: 0; }
   .product .cols { grid-template-columns: 1fr; }
-  .realm .road { display: none; }
-  .realm li:nth-child(even) { transform: none; }
 }
 @media (max-width: 560px) {
   body { font-size: 17px; }
+  .brand { gap: 10px; }
+  .brand .mark { width: 50px; }
   .sheets { grid-template-columns: 1fr; }
-  header.site nav a { margin-left: 14px; }
-  .realm ol { grid-template-columns: 1fr 1fr; }
-  .door .window { width: 32%; }
+  header.site nav a { margin-left: 16px; }
+  .signs ol { grid-template-columns: 1fr 1fr; }
+  .signs li:nth-child(even) { padding-top: 22px; }
+  .signs li:nth-child(even)::before, .signs li:nth-child(even)::after { height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sheet, .door .window, .door .pane { transition: none; }
+  .sheet, .sheet::after, .scene .window, .signs a, .mark .cap { transition: none; }
 }
