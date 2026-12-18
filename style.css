@@ -78,6 +78,14 @@ header.site nav a:hover, .brand:hover { color: var(--hat-deep); text-decoration:
 .hero::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #140c06; opacity: var(--dusk, 0); }
 .scene { position: absolute; z-index: 0; left: 0; bottom: 0; width: 100%; aspect-ratio: 2 / 1; }
 .hill { display: block; width: 100%; height: 100%; }
+/* winter (1 Dec – 6 Jan): snow falls over the hill in two depths. Each layer is a field of flakes drawn twice, one above
+   the other; it slides down by one field and starts again, so it never runs out. Only transform moves: no repaint. */
+.snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.snow svg { position: absolute; left: 0; top: -100%; width: 100%; height: 200%; will-change: transform; animation: snowfall 38s linear infinite; }
+.snow .near { animation: snowfall-near 19s linear infinite; }
+@keyframes snowfall { to { transform: translateY(50%); } }
+@keyframes snowfall-near { 25% { transform: translate(0.8%, 12.5%); } 50% { transform: translate(0, 25%); }
+  75% { transform: translate(-0.8%, 37.5%); } to { transform: translate(0, 50%); } }
 .hero > .wrap { position: relative; z-index: 2; padding-top: clamp(96px, 15vh, 168px); pointer-events: none; }
 .hero .words { max-width: min(41vw, 540px); pointer-events: auto; }
 .hero .eyebrow { color: var(--lamplight); }
@@ -266,4 +274,5 @@ footer.site .profiles { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .sheet, .sheet::after, .signs a, .mark .cap { transition: none; }
+  .snow svg, .snow .near { animation: none; }
 }
