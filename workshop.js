@@ -44,33 +44,47 @@
     return g.from(".signs li", { rotation: -9, y: -18, opacity: 0, duration: 0.9, ease: "elastic.out(1, 0.55)", stagger: 0.07, paused: paused });
   }
 
-  // ── Wide screens: the hill stays in place while the page scrolls. The door swings in, the view pushes through it,
-  //    and the workshop grows out of the doorway until it is the whole screen.
+  // ── Wide screens: the hill stays in place while the page scrolls. The door swings in, the view pushes through it
+  //    while the door glides to the middle of the screen, and the workshop grows out of the doorway until it is the
+  //    whole screen.
   mm.add(WIDE, function () {
     if (!stage || !scene || !hill || !entry || !room || !doorway || !leaf) return;
     if (room.scrollHeight > window.innerHeight) return;  // the first screen of the workshop must fit one screen
     root.classList.add("journey-on");
     var box = hill.viewBox.baseVal, door = { x: doorway.cx.baseVal.value, y: doorway.cy.baseVal.value, r: doorway.r.baseVal.value };
-    var geo = { x: 0, y: 0, r: 1, cover: 1, w: 1, h: 1 }, cam = { p: 0 }, PUSH = 5.5, shown = false, walking = false, st = null;
+    var geo = { x: 0, y: 0, r: 1, w: 1, h: 1, L: 0, T: 0, W: 1, H: 1 }, cam = { p: 0 }, PUSH = 5.5, shown = false, walking = false, st = null;
     var words = room.querySelector(".wrap");
     g.set(scene, { transformOrigin: (door.x / box.width * 100) + "% " + (door.y / box.height * 100) + "%" });
     g.set(room, { transformOrigin: "50% 50%" });
 
-    function measure() {  // where the doorway is on the stage (layout sizes: they ignore the scene's own zoom)
+    function measure() {  // where the doorway and the drawing are on the stage (layout sizes: they ignore the zoom)
       var k = scene.offsetWidth / box.width;
       geo.w = stage.offsetWidth; geo.h = stage.offsetHeight;
-      geo.x = scene.offsetLeft + door.x * k; geo.y = scene.offsetTop + door.y * k; geo.r = door.r * k;
-      geo.cover = Math.hypot(Math.max(geo.x, geo.w - geo.x), Math.max(geo.y, geo.h - geo.y)) + 4;
-      entry.style.setProperty("--x", geo.x + "px"); entry.style.setProperty("--y", geo.y + "px");
+      geo.L = scene.offsetLeft; geo.T = scene.offsetTop; geo.W = scene.offsetWidth; geo.H = scene.offsetHeight;
+      geo.x = geo.L + door.x * k; geo.y = geo.T + door.y * k; geo.r = door.r * k;
+    }
+    // How much of the way to the middle of the screen the door may go along one side at zoom z (1 = all of it) while
+    // the drawing still reaches past that edge of the screen (by 2 px: layout sizes are whole pixels): the view never
+    // shows past the end of the hill.
+    function reach(o, start, size, view, z) {
+      var aim = view / 2 - o;
+      if (Math.abs(aim) < 1) return Infinity;
+      var free = aim < 0 ? Math.min(0, view + 2 - o - (start + size - o) * z) : Math.max(0, -2 - (o + (start - o) * z));
+      return free / aim;
     }
     function apply() {
       var p = cam.p, zoom = 1 + (PUSH - 1) * Math.pow(p, 2.3);  // slow at the gate, fast through the door
+      var a = Math.min(reach(geo.x, geo.L, geo.W, geo.w, zoom), reach(geo.y, geo.T, geo.H, geo.h, zoom));
+      var c = a === Infinity ? 1 : a / Math.pow(1 + Math.pow(a, 4), 0.25);  // settles into the middle, never past an edge
+      var x = geo.x + (geo.w / 2 - geo.x) * c, y = geo.y + (geo.h / 2 - geo.y) * c;  // where the door is on the screen
+      var cover = Math.hypot(Math.max(x, geo.w - x), Math.max(y, geo.h - y)) + 4;
       var burst = clamp01((p - 0.68) / 0.32); burst *= burst;    // at the end the opening outruns its frame
-      var r = geo.r * zoom * (1 + burst * (geo.cover / (geo.r * PUSH) - 1));
+      var r = geo.r * zoom * (1 + burst * (cover / (geo.r * PUSH) - 1));
       var q0 = Math.min(1, 2.1 * geo.r / geo.h), q = Math.min(1, 2.1 * r / geo.h), far = q0 < 1 ? (1 - q) / (1 - q0) : 0;
-      g.set(scene, { scale: zoom, visibility: p > 0.985 ? "hidden" : "visible" });
-      g.set(room, { scale: q, x: (geo.x - geo.w / 2) * far, y: (geo.y - geo.h / 2) * far });  // a small room in the doorway, then the room itself
+      g.set(scene, { scale: zoom, x: x - geo.x, y: y - geo.y, visibility: p > 0.985 ? "hidden" : "visible" });
+      g.set(room, { scale: q, x: (x - geo.w / 2) * far, y: (y - geo.h / 2) * far });  // a small room in the doorway, then the room itself
       g.set(words, { opacity: clamp01((q - 0.3) / 0.4) });  // its words wait until they are big enough to read
+      entry.style.setProperty("--x", x + "px"); entry.style.setProperty("--y", y + "px");
       entry.style.setProperty("--r", r + "px");
       entry.style.setProperty("--far", far);
       hero.style.setProperty("--dusk", burst * 0.85);
