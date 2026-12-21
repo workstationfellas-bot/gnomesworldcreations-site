@@ -189,6 +189,14 @@ header.site nav a:hover, .brand:hover { color: var(--hat-deep); text-decoration:
 .about p { margin: 0 0 14px; }
 .about h2 + p::first-letter { float: left; font: 400 4.2rem/0.8 var(--display); color: var(--hat); padding: 6px 10px 0 0; }
 .about .button { margin-top: 14px; }
+/* Granny's story: her portrait as a snapshot set down beside the page */
+.granny-wrap { max-width: 980px; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; }
+.granny-photo { display: block; width: 100%; height: auto; margin-top: 8px; padding: 10px 10px 34px; background: #fffaf0;
+  border: 1px solid var(--edge); transform: rotate(-2deg); box-shadow: 0 14px 22px -12px rgba(0, 0, 0, 0.45); }
+@media (max-width: 900px) {
+  .granny-wrap { grid-template-columns: 1fr; gap: 32px; max-width: 740px; }
+  .granny-photo { max-width: 260px; }
+}
 
 /* a product's own page: the design in a gilt frame, the way to buy beside it, then the listing's words */
 .product { padding: 24px 0 72px; background: linear-gradient(180deg, #fbf1d4, var(--parchment)); }
