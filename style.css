@@ -213,9 +213,10 @@ header.site nav a:hover, .brand:hover { color: var(--hat-deep); text-decoration:
 .details { background: var(--grain), var(--vellum); border-top: 1px solid var(--edge); padding: 60px 0 52px; }
 .details h2 { font-size: 1.6rem; line-height: 1.2; color: var(--shire); margin: 36px 0 8px; }
 .details h2:first-child { margin-top: 0; }
-.details p, .details ul { margin: 0 0 16px; }
+.details p, .details ul, .details ol { margin: 0 0 16px; }
 .details > .wrap > p:first-child::first-letter { float: left; font: 400 3.6rem/0.8 var(--display); color: var(--hat); padding: 6px 8px 0 0; }
-.details ul { padding-left: 22px; }
+.details ul, .details ol { padding-left: 22px; }
+.details h3 { font-size: 1.25rem; line-height: 1.25; color: var(--shire); margin: 22px 0 6px; }
 .details li { margin-bottom: 6px; }
 .details li::marker { color: var(--gold); }
 .details + .journey { border-top: 1px solid var(--edge); }
